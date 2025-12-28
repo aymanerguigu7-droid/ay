@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Album de Lettres</title>
+
+<style>
+:root{
+    --blue:#1d4ed8;
+    --bg:#f8fafc;
+    --card:#ffffff;
+    --shadow:rgba(0,0,0,0.12);
+}
+
+/* ===== BASE ===== */
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:#334155;
+    transition:0.3s;
+}
+
+/* ===== DARK MODE ===== */
+body.dark{
+    background:#0f172a;
+    color:#e5e7eb;
+}
+body.dark header,
+body.dark .letter-card,
+body.dark .viewer-content{
+    background:#1e293b;
+}
+body.dark .letter-desc{color:#cbd5e1}
+
+/* ===== HEADER ===== */
+header{
+    background:#fff;
+    padding:15px 30px;
+    box-shadow:0 2px 10px var(--shadow);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h1{color:var(--blue);font-size:1.2rem}
+#themeToggle{
+    font-size:22px;
+    border:none;
+    background:none;
+    cursor:pointer;
+}
+
+/* ===== CONTENT ===== */
+main{max-width:1000px;margin:40px auto;padding:0 20px}
+.section-title{text-align:center;font-size:1.8rem;margin-bottom:40px}
+
+.letters-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.letter-card{
+    background:var(--card);
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px var(--shadow);
+    text-align:center;
+    transition:0.3s;
+}
+.letter-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px var(--shadow);
+}
+
+.letter-icon{font-size:2.5rem}
+.letter-card h3{color:var(--blue)}
+.letter-desc{font-size:0.95rem;margin-bottom:20px}
+
+.letter-btn{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+.letter-btn:hover{
+    background:#2563eb;
+    transform:scale(1.05);
+}
+
+/* ===== IMAGE VIEWER ENHANCED ===== */
+.viewer{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(6px);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+    overflow:hidden;
+}
+
+.viewer-content{
+    background:#fff;
+    padding:15px;
+    border-radius:15px;
+    position:relative;
+    animation:viewerOpen 0.4s ease forwards;
+    box-shadow:0 15px 40px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease;
+}
+
+.viewer img{
+    max-width:90vw;
+    max-height:80vh;
+    border-radius:10px;
+    pointer-events:none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Controls style */
+.controls{
+    position:absolute;
+    top:10px;
+    right:10px;
+    display:flex;
+    gap:10px;
+    z-index:10;
+}
+
+.ctrl-btn{
+    background:var(--blue);
+    color:#fff;
+    border:none;
+    padding:8px 12px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:1.1rem;
+    transition: all 0.25s ease, transform 0.25s ease;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+.ctrl-btn:hover{
+    background:#2563eb;
+    transform:scale(1.1);
+}
+
+/* Animation for viewer open */
+@keyframes viewerOpen{
+    0%{opacity:0; transform:scale(0.8);}
+    100%{opacity:1; transform:scale(1);}
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    color:#64748b;
+    font-size:0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>📘 Album de Lettres</h1>
+    <button id="themeToggle">🌙</button>
+</header>
+
+<main>
+<h2 class="section-title">Nos Lettres</h2>
+
+<div class="letters-grid">
+    <!-- Lettre d’invitation -->
+    <div class="letter-card">
+        <div class="letter-icon">📩</div>
+        <h3>Lettre d’invitation</h3>
+        <p class="letter-desc">C'est un document écrit pour inviter officiellement une personne à un événement ou à un séjour.</p>
+        <button class="letter-btn" onclick="openViewer('inviter.jpeg')">Voir</button>
+    </div>
+
+    <!-- Lettre de vœux -->
+    <div class="letter-card">
+        <div class="letter-icon">💌</div>
+        <h3>Lettre de vœux</h3>
+        <p class="letter-desc">Une lettre de vœux est un message écrit envoyé pour exprimer ses souhaits de bonheur, de santé ou de succès, généralement à l'occasion du Nouvel An ou d'un événement heureux (mariage, anniversaire).</p>
+        <button class="letter-btn" onclick="openViewer('veaox.jpeg')">Voir</button>
+    </div>
+
+    <!-- Lettre d’autorisation -->
+    <div class="letter-card">
+        <div class="letter-icon">📝</div>
+        <h3>Lettre d’autorisation</h3>
+        <p class="letter-desc">Une autorisation est un acte par lequel une personne ou une autorité permet à quelqu'un de faire quelque chose. C'est un accord officiel ou écrit.</p>
+        <button class="letter-btn" onclick="openViewer('out.jpg')">Voir</button>
+    </div>
+
+    <!-- Lettre de remerciement -->
+    <div class="letter-card">
+        <div class="letter-icon">🙏</div>
+        <h3>Lettre de remerciement</h3>
+        <p class="letter-desc">Une lettre de remerciement est un texte écrit pour exprimer sa gratitude envers quelqu'un après avoir reçu un cadeau, une aide, un service ou une réponse positive</p>
+        <button class="letter-btn" onclick="openViewer('remer.jpeg')">Voir</button>
+    </div>
+
+    <!-- Lettre de présentation -->
+    <div class="letter-card">
+        <div class="letter-icon">📄</div>
+        <h3>Lettre de présentation</h3>
+        <p class="letter-desc">Une lettre de présentation (ou lettre de motivation) est un document adressé à un employeur pour expliquer votre intérêt pour un poste et mettre en avant vos compétences.</p>
+        <button class="letter-btn" onclick="openViewer('pre.jpeg')">Voir</button>
+    </div>
+
+    <!-- Décrire un lieu -->
+    <div class="letter-card">
+        <div class="letter-icon">🏙️</div>
+        <h3>Décrire un lieu</h3>
+        <p class="letter-desc">Décrire un lieu consiste à donner des détails sur un endroit pour permettre au lecteur de se l'imaginer.</p>
+        <button class="letter-btn" onclick="openViewer('son ville.jpg')">Voir</button>
+    </div>
+
+    <!-- Décrire son collège -->
+    <div class="letter-card">
+        <div class="letter-icon">🏫</div>
+        <h3>Décrire son collège</h3>
+        <p class="letter-desc">« Parler à son collège » signifie s'adresser officiellement ou symboliquement
+         à l'ensemble de l'établissement (la direction, les professeurs ou les élèves) pour exprimer une idée, faire une demande ou participer à la vie scolaire.
+        </p>
+        <button class="letter-btn" onclick="openViewer('son colleg.jpg')">Voir</button>
+    </div>
+</div>
+
+</main>
+
+<footer>© 2024 – Projet Album de Lettres – G.S.W</footer>
+
+<!-- ===== VIEWER ===== -->
+<div class="viewer" id="viewer">
+    <div class="viewer-content">
+        <div class="controls">
+            <button class="ctrl-btn" onclick="zoomIn()">＋</button>
+            <button class="ctrl-btn" onclick="zoomOut()">−</button>
+            <button class="ctrl-btn" onclick="toggleFullscreen()">⛶</button>
+            <a id="downloadBtn" download class="ctrl-btn">⬇</a>
+            <button class="ctrl-btn" onclick="closeViewer()">✕</button>
+        </div>
+        <img id="viewerImg">
+    </div>
+</div>
+
+<script>
+let scale = 1;
+const img = document.getElementById("viewerImg");
+const viewer = document.getElementById("viewer");
+const downloadBtn = document.getElementById("downloadBtn");
+
+/* OPEN */
+function openViewer(src){
+    scale = 1;
+    img.style.transform = "scale(1)";
+    img.src = src;
+    downloadBtn.href = src;
+    viewer.style.display = "flex";
+}
+
+/* CLOSE */
+function closeViewer(){ 
+    viewer.style.display = "none";
+}
+
+/* ZOOM with smooth transition */
+function zoomIn(){ 
+    scale += 0.1; 
+    update();
+}
+function zoomOut(){ 
+    scale = Math.max(0.5, scale-0.1); 
+    update();
+}
+function update(){ 
+    img.style.transform = `scale(${scale})`; 
+}
+
+/* FULLSCREEN */
+function toggleFullscreen(){
+    if(!document.fullscreenElement) img.requestFullscreen();
+    else document.exitFullscreen();
+}
+
+/* DARK MODE */
+const toggle = document.getElementById("themeToggle");
+if(localStorage.theme === "dark"){ 
+    document.body.classList.add("dark"); 
+    toggle.textContent = "☀️"; 
+}
+toggle.onclick = () => {
+    document.body.classList.toggle("dark");
+    const d = document.body.classList.contains("dark");
+    toggle.textContent = d ? "☀️" : "🌙";
+    localStorage.theme = d ? "dark" : "light";
+}
+</script>
+<style>
+    .back-bottom{
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 30px;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      z-index: 9999;
+      transition: 0.3s ease;
+    }
+    
+    .back-bottom:hover{
+      background: #2563eb;
+      transform: translateX(-50%) scale(1.05);
+    }
+    </style>
+    
+    <button class="back-bottom" onclick="window.location.href='index.html'">
+      ⬅ الرجوع إلى الموقع
+    </button>
+</body>
+</html>

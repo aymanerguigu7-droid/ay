@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album de Lettres - Projet Scolaire</title>
+    <link rel="stylesheet" href="style.css">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <header>
+        <div class="logo">
+            <span class="logo-icon">✉</span>
+            Album de Lettres
+        </div>
+    
+        <button class="menu-toggle" id="menuToggle">☰</button>
+    
+        <nav id="mainNav">
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="accueil">Accueil</a></li>
+                <li><a href="#" class="nav-link" data-section="introduction">Introduction</a></li>
+                <li><a href="kolchi.html" target="_blank">Lettres</a></li>
+                <li><a href="#" class="nav-link" data-section="officielle">Lettre Officielle</a></li>
+                <li><a href="#" class="nav-link" data-section="a-propos">À propos</a></li>
+            </ul>
+        </nav>
+    </header>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">✉</span>
+            Album de Lettres
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-section="accueil">Accueil</a></li>
+                <li><a href="#" class="nav-link" data-section="introduction">Introduction</a></li>
+                <li><a href="kolchi.html" target="_blank">Lettres</a></li>
+                <li><a href="#" class="nav-link" data-section="officielle">Lettre Officielle</a></li>
+                <li><a href="#" class="nav-link" data-section="a-propos">À propos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        
+        <!-- Section Accueil -->
+        <section id="accueil" class="content-section active">
+            <div class="hero">
+                <h1>Bienvenue dans notre Album de Lettres</h1>
+                <div class="welcome-box">
+                    <p>Ce projet est une compilation de lettres que j’ai écrites
+                        durant le premier semestre. À travers ces lettres, j’ai
+                        appris à m’exprimer correctement en français, à formuler
+                        des demandes, à remercier, à inviter, et à parler de moi et
+                        de mon environnement. Ce travail reflète mes progrès en
+                        langue française et ma capacité à communiquer à l’écrit
+                        de manière claire et personnelle.</p>
+                </div>
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&q=80&w=800" alt="Carnet et plume">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Introduction -->
+       <!-- Section Introduction -->
+<section id="introduction" class="content-section">
+    <h2 class="section-title">✨ Introduction au Projet</h2>
+
+    <div class="intro-container">
+
+        <!-- Carte Objectifs -->
+        <div class="info-card yellow">
+            <div class="card-header">
+                <span class="card-icon">🎯</span>
+                <h3>Objectifs du projet</h3>
+            </div>
+            <p>
+                Ce projet vise à apprendre aux élèves comment structurer
+                différents types de courriers et adapter leur style
+                selon le destinataire et la situation.
+            </p>
+        </div>
+
+        <!-- Carte Importance -->
+        <div class="info-card yellow">
+            <div class="card-header">
+                <span class="card-icon">💡</span>
+                <h3>Importance</h3>
+            </div>
+            <p>
+                L’expression écrite est essentielle pour communiquer
+                clairement nos idées.
+            </p>
+        </div>
+
+    </div> <!-- fin intro-container -->
+</section>
+
+        
+         
+                
+
+        <!-- Section Lettres -->
+        <!-- ===== SECTION LETTRES ===== -->
+
+<!-- ===== STYLE LETTRES ===== -->
+<style>
+#lettres{
+    padding:40px 20px;
+}
+
+#lettres .section-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+#lettres .letters-grid{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+#lettres .letter-item{
+    background:#ffffff;
+    width:280px;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+
+#lettres .letter-item:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+}
+
+#lettres .letter-icon{
+    font-size:2.5rem;
+    margin-bottom:10px;
+}
+
+#lettres .letter-intro{
+    font-size:0.95rem;
+    margin-bottom:10px;
+}
+
+#lettres .letter-full{
+    display:none;
+    text-align:left;
+    background:#f0f9ff;
+    padding:15px;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+#lettres .show-btn{
+    margin-top:12px;
+    background:#1d4ed8;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#lettres .show-btn:hover{
+    background:#2563eb;
+}
+</style>
+
+<!-- ===== JS LETTRES ===== -->
+<script>
+document.querySelectorAll('#lettres .show-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+        const fullText = btn.previousElementSibling;
+        if(fullText.style.display === 'block'){
+            fullText.style.display = 'none';
+            btn.textContent = 'Voir la lettre complète';
+        }else{
+            fullText.style.display = 'block';
+            btn.textContent = 'Réduire la lettre';
+        }
+    });
+});
+</script>
+
+
+        <!-- Section Officielle -->
+        <section id="officielle" class="content-section">
+            <div class="official-envelope">
+                <div class="official-header">
+                    <div class="school-seal">
+                        <img src="images.png" alt="Logo Groupe Scolaire Wislan">
+                    </div>
+                    <div class="official-meta">
+                        <strong>Groupe Scolaire Wislan</strong><br>
+                        Fès, le 24 Mai 2024
+                    </div>
+                </div>
+                <div class="official-content">
+                    <p><strong>Objet :Demande l’autorisation d’utiliser la salle d’informatique. </strong></p>
+                    <p>Monsieur le Directeur</p>
+                    <p>J’ai l’honneur de vous demander, par la présente, l’autorisation d’utiliser la salle d’informatique située
+                        dans le 1 er étage pour préparer des leçons et pour avoir d’informations sur cette matière.
+                        En attendant une réponse de votre part, je vous prie d’agréer, Monsieur, l’expression de ma plus haute
+                        considération.
+                        Aymane Errguig</p>
+                   
+                    <p class="official-signature">La Direction</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section À Propos -->
+        <section id="a-propos" class="content-section">
+            <div class="about-card green-light">
+                <!-- صورة التلميذ (اختيارية) -->
+                <div class="about-profile">
+                    <img src="images.png" alt="Photo de l'élève">
+                </div>
+        
+                <!-- عنوان البطاقة -->
+                <h2>Fiche d'identité du Projet</h2>
+        
+                <!-- قائمة المعلومات مع أيقونات -->
+                <ul class="about-list">
+                    <li>
+                        <span class="icon">🏫</span>
+                        <strong>Établissement :</strong> Groupe scolaire Wislan
+                    </li>
+                    <li>
+                        <span class="icon">🎓</span>
+                        <strong>Classe :</strong> 3ème Année Collège
+                    </li>
+                    <li>
+                        <span class="icon">👨‍🏫</span>
+                        <strong>Professeur :</strong> Younes Qmish
+                    </li>
+                    <li>
+                        <span class="icon">🧑</span>
+                        <strong>Élève :</strong> Aymen Erguigu
+                    </li>
+                    <li>
+                        <span class="icon">📅</span>
+                        <strong>Année :</strong> 2025 - 2026
+                    </li>
+                </ul>
+            </div>
+        </section>
+        
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 - Projet "Album de Lettres" - G.S.W</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const scrollElements = document.querySelectorAll('.scroll-reveal');
+    
+        const elementInView = (el, offset = 0) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        };
+    
+        const displayScrollElement = (element) => {
+            element.classList.add('active');
+        };
+    
+        const handleScrollAnimation = () => {
+            scrollElements.forEach(el => {
+                if (elementInView(el, 50)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+    
+        window.addEventListener('scroll', handleScrollAnimation);
+        // استدعاء عند التحميل للتأكد من ظهور العناصر في البداية
+        window.addEventListener('load', handleScrollAnimation);
+    </script>
+    
+    
+</body>
+</html>
